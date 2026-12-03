@@ -1,219 +1,218 @@
 package game;
 
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 public class Main {
 
     public static void main(String[] args) {
-        demoInterface();
-        demoMultipleInheritance();
-        demoBinding();
-        demoDynamicCast();
-        demoConfiguration();
-        demoComparable();
-        demoExceptions();
+        demoOverloading();
+        demoOperators();
+        demoMerchant();
+        demoOutput();
+        demoGenericMethod();
+        demoGenericClass();
 
         System.out.println("\n=== Программа успешно завершена ===");
     }
 
-    private static void demoInterface() {
-        System.out.println("\n=== 1. ИНТЕРФЕЙС Combatant ===\n");
+    private static void printSearchResult(String what, Optional<Integer> slot) {
+        System.out.println("  " + what + ": "
+                + (slot.isPresent() ? "слот " + slot.get() : "не найден"));
+    }
+
+    private static void demoOverloading() {
+        System.out.println("\n=== 1. ПЕРЕГРУЗКА: findItem ===\n");
 
         Warrior conan = new Warrior("Конан", 100);
-        Monster goblin = new Monster("Гоблин", 100, 12, new AggressiveTactic());
+        conan.pickUpItem(new Item("Стальной меч", Item.Type.WEAPON, Item.Rarity.RARE, new Gold(80)));
+        conan.pickUpItem(new Item("Дубовый щит", Item.Type.ARMOR, Item.Rarity.COMMON, new Gold(30)));
+        conan.pickUpItem(new Item("Зелье лечения", Item.Type.CONSUMABLE, Item.Rarity.UNCOMMON, new Gold(15)));
+        conan.pickUpItem(new Item("Древняя корона", Item.Type.TREASURE, Item.Rarity.LEGENDARY, new Gold(500)));
 
-        System.out.println("\n-- Combat.attack() знает только контракт Combatant:");
-        Combat.attack(conan, goblin); // герой бьёт монстра
-        Combat.attack(goblin, conan); // монстр бьёт героя
+        System.out.println("\n-- одно имя findItem, версию выбирает компилятор по типу аргумента:");
+        printSearchResult("findItem(\"щит\")           [String]     ", conan.findItem("щит"));
+        printSearchResult("findItem(LEGENDARY)       [Item.Rarity]", conan.findItem(Item.Rarity.LEGENDARY));
+        printSearchResult("findItem(CONSUMABLE)      [Item.Type]  ", conan.findItem(Item.Type.CONSUMABLE));
 
-        System.out.println("\n-- конец функции");
-    }
+        System.out.println("\n-- ничего не найдено:");
+        printSearchResult("findItem(\"копьё\")         [String]     ", conan.findItem("копьё"));
+        printSearchResult("findItem(EPIC)            [Item.Rarity]", conan.findItem(Item.Rarity.EPIC));
 
-    private static void demoMultipleInheritance() {
-        System.out.println("\n=== 2. МНОЖЕСТВЕННОЕ НАСЛЕДОВАНИЕ ===\n");
-
-        Mage merlin = new Mage("Мерлин", 40);
-
-        // Один и тот же объект, три разных взгляда на него
-        BaseHero    asHero      = merlin;
-        Combatant   asCombatant = merlin;
-        SpellCaster asCaster    = merlin;
-
-        System.out.println("\nкак BaseHero:     " + asHero.getFullTitle());
-        System.out.println("как Combatant:    удар " + asCombatant.getAttackDamage());
-        System.out.print("как SpellCaster:  ");
-        int damage = asCaster.castSpell(SpellElement.FIRE);
-        System.out.println("заклинание нанесло " + damage);
+        System.out.println("\nобщая цена предметов в инвентаре: " + conan.getInventoryValue());
 
         System.out.println("\n-- конец функции");
     }
 
-    private static void demoBinding() {
-        System.out.println("\n=== 3. РАННЕЕ И ПОЗДНЕЕ СВЯЗЫВАНИЕ ===\n");
+    private static void demoOperators() {
+        System.out.println("\n=== 2. ВМЕСТО ПЕРЕГРУЗКИ ОПЕРАТОРОВ: методы Gold, equals, compareTo ===\n");
 
-        Warrior warrior = new Warrior("Конан", 100);
-        BaseHero hero = warrior; // ссылка на базовый класс, внутри воин
+        Gold wage = new Gold(15);
 
-        // В Java все ОБЫЧНЫЕ методы виртуальны, поэтому "раннее связывание"
-        // получают только static / private / final методы.
-        // Здесь используем static: он выбирается по ТИПУ КЛАССА/ССЫЛКИ.
-        System.out.println("getKind() — static, раннее связывание:");
-        System.out.println("  через Warrior:  " + Warrior.getKind());
-        System.out.println("  через BaseHero: " + BaseHero.getKind()
-                + "   (раннее: выбрано по типу класса)");
+        // В C++: wage * 4 + Gold{5}. В Java операторов нет, вызываем методы
+        Gold total = wage.times(4).plus(new Gold(5));
+        System.out.println("wage.times(4).plus(5 зол.) = " + total);
 
-        // Обычный метод — позднее связывание по настоящему типу объекта
-        System.out.println("getClassName() — обычный (виртуальный) метод, позднее связывание:");
-        System.out.println("  через warrior:  " + warrior.getClassName());
-        System.out.println("  через BaseHero: " + hero.getClassName()
-                + "   (позднее: выбрано по типу объекта)");
+        total = total.plus(new Gold(10));   // вместо total += 10
+        System.out.println("total = total.plus(10)     = " + total);
+
+        total = total.times(2);             // вместо total *= 2
+        System.out.println("total = total.times(2)     = " + total);
+
+        total = total.minus(new Gold(50));  // вместо total -= 50
+        System.out.println("total = total.minus(50)    = " + total);
+
+        System.out.println("\n-- сравнение золота:");
+        System.out.println("new Gold(10).equals(new Gold(10)):    " + new Gold(10).equals(new Gold(10)));
+        System.out.println("new Gold(10) == new Gold(10):         " + (new Gold(10) == new Gold(10))
+                + "   (== сравнивает ссылки)");
+        System.out.println("new Gold(10).compareTo(new Gold(20)): " + new Gold(10).compareTo(new Gold(20))
+                + "   (отрицательное: меньше)");
+
+        System.out.println("\n-- сравнение предметов (по значению, а не по адресу):");
+        Item swordA = new Item("Стальной меч", Item.Type.WEAPON, Item.Rarity.RARE, new Gold(80));
+        Item swordB = new Item("Стальной меч", Item.Type.WEAPON, Item.Rarity.RARE, new Gold(80));
+        Item shield = new Item("Дубовый щит", Item.Type.ARMOR, Item.Rarity.COMMON, new Gold(30));
+
+        System.out.println("swordA.equals(swordB):        " + swordA.equals(swordB)
+                + "   (разные объекты, но все поля равны)");
+        System.out.println("swordA == swordB:             " + (swordA == swordB) + "   (ссылки разные)");
+        System.out.println("swordA.equals(shield):        " + swordA.equals(shield));
+        System.out.println("shield.compareTo(swordA) < 0: " + (shield.compareTo(swordA) < 0)
+                + "   (меньше редкость)");
+        System.out.println("swordA.compareTo(swordB):     " + swordA.compareTo(swordB)
+                + "   (0: согласовано с equals)");
 
         System.out.println("\n-- конец функции");
     }
 
-    private static void demoDynamicCast() {
-        System.out.println("\n=== 4. ПРОВЕРКА ТИПА: instanceof ===\n");
-
-        Mage merlin = new Mage("Мерлин", 40);
-        Monster ogre = new Monster("Огр", 150, 20, new AggressiveTactic());
-
-        System.out.println("\n-- герой реализует SpellCaster, колдует:");
-        Combat.castSpellAt(merlin, ogre, SpellElement.FIRE);
-
-        System.out.println("\n-- монстр не реализует SpellCaster, instanceof == false:");
-        Combat.castSpellAt(ogre, merlin, SpellElement.FIRE);
-
-        System.out.println("\n-- конец функции");
-    }
-
-    private static void demoConfiguration() {
-        System.out.println("\n=== 5. КОНФИГУРИРОВАНИЕ: ТАКТИКА МОНСТРА ===\n");
-
-        System.out.println("-- статическое: тактика задана при создании");
-        Monster brave = new Monster("Храбрый гоблин", 100, 10, new AggressiveTactic());
-        Monster timid = new Monster("Робкий гоблин", 100, 10, new CowardlyTactic(40));
+    private static void demoMerchant() {
+        System.out.println("\n=== 3. ПОКУПКА У ТОРГОВЦА: золото вычитается методом minus ===\n");
 
         Warrior conan = new Warrior("Конан", 100);
-        for (int i = 0; i < 3; ++i) {
-            Combat.attack(conan, brave);
-            Combat.attack(conan, timid);
-        }
+        Merchant boris = new Merchant("Борис", new Gold(200), 25);
 
-        System.out.println("\nздоровье обоих: " + brave.getHealthPercent() + "%");
-        System.out.println(brave.getName() + " (" + brave.getTacticName() + "): "
-                + brave.chooseAction().getTitle());
-        System.out.println(timid.getName() + " (" + timid.getTacticName() + "): "
-                + timid.chooseAction().getTitle());
+        boris.addToStock(new Item("Зелье лечения", Item.Type.CONSUMABLE, Item.Rarity.UNCOMMON, new Gold(40)));
+        boris.addToStock(new Item("Эльфийский лук", Item.Type.WEAPON, Item.Rarity.EPIC, new Gold(300)));
 
-        System.out.println("\n-- динамическое: тактика меняется во время боя, здоровье то же");
-        brave.setTactic(new CowardlyTactic(40));
-        System.out.println(brave.getName() + ": " + brave.chooseAction().getTitle());
+        System.out.println();
+        boris.printStock();
+        System.out.println("стоимость товара по базовым ценам: " + boris.getStockValue());
+        System.out.println("золото героя: " + conan.getGold());
 
-        brave.setTactic(new BeggingTactic(40));
-        System.out.println(brave.getName() + ": " + brave.chooseAction().getTitle());
+        System.out.println("\n-- покупка по карману:");
+        boris.sell(conan, 0);   // 40 + 25% = 50 зол.
+        System.out.println("золото героя: " + conan.getGold() + ", касса торговца: " + boris.getCash());
 
-        System.out.println("\n-- конец функции");
-    }
-
-    private static void demoComparable() {
-        System.out.println("\n=== 6. СТАНДАРТНЫЙ ИНТЕРФЕЙС Comparable ===\n");
-
-        BaseHero[] heroes = {
-            new Mage("Мерлин", 0),
-            new Warrior("Конан", 0),
-            new Thief("Алиса", 0),
-        };
-
-        System.out.println("-- до сортировки:");
-        for (BaseHero h : heroes) System.out.println("  " + h.getFullTitle());
-
-        // Arrays.sort работает только через Comparable: о конкретных классах не знает
-        Arrays.sort(heroes);
-
-        System.out.println("-- после Arrays.sort (по имени):");
-        for (BaseHero h : heroes) System.out.println("  " + h.getFullTitle());
-
-        System.out.println("\n-- конец функции");
-    }
-
-    private static void demoExceptions() {
-        System.out.println("\n=== 7. ИСКЛЮЧЕНИЯ ===\n");
-
-        System.out.println("-- неверные данные при создании героя:");
+        System.out.println("\n-- покупка не по карману:");
         try {
-            new Warrior("", 100);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Не удалось создать героя: " + e.getMessage());
-        }
-
-        System.out.println("\n-- нехватка маны (правило 5):");
-        Warrior conan = new Warrior("Конан", 100);
-        Monster dummy = new Monster("Манекен", 200, 0, new AggressiveTactic());
-
-        try {
-            Combat.castSpellAt(conan, dummy, SpellElement.FIRE); // нужно 80 маны, есть 30
-            System.out.println("(этой строки не будет)");
-        } catch (NotEnoughManaException e) {          // частный — первым
-            System.out.println("Ход пропущен: " + e.getMessage());
-        } catch (GameException e) {                   // общий
-            System.out.println("Нарушено правило игры: " + e.getMessage());
-        } catch (RuntimeException e) {                // ещё более общий
-            System.out.println("Ошибка: " + e.getMessage());
-        }
-        System.out.println("мана после неудачи: " + conan.getMana() + " (не изменилась)");
-
-        System.out.println("\n-- герой выбирает заклинание подешевле:");
-        try {
-            Combat.castSpellAt(conan, dummy, SpellElement.WATER);
-        } catch (GameException e) {
-            System.out.println("Нарушено правило игры: " + e.getMessage());
-        }
-
-        System.out.println("\n-- нехватка золота:");
-        try {
-            conan.spendGold(500);
+            boris.sell(conan, 0);   // лук: 300 + 25% = 375 зол.
         } catch (NotEnoughGoldException e) {
             System.out.println("Покупка не удалась: " + e.getMessage());
         }
-        conan.spendGold(30);
+        System.out.println("золото героя: " + conan.getGold() + " (не изменилось), на прилавке: "
+                + boris.getStockSize());
 
-        System.out.println("\n-- смена экипировки в бою (правило 3):");
-        Item sword = new Item("Стальной меч", Item.Type.WEAPON, Item.Rarity.RARE, 80);
-        conan.pickUpItem(sword);
-        conan.enterCombat();
-        try {
-            conan.equipItem(0);
-        } catch (ForbiddenInCombatException e) {
-            System.out.println("Отказано: " + e.getMessage());
-        }
-        conan.leaveCombat();
-        conan.equipItem(0);
+        System.out.println("\n-- конец функции");
+    }
 
-        System.out.println("\n-- неверный слот и повторный предмет:");
-        try {
-            conan.dropItem(5);
-        } catch (IndexOutOfBoundsException e) {
-            System.out.println("Ошибка слота: " + e.getMessage());
-        }
-        try {
-            conan.pickUpItem(sword);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Ошибка предмета: " + e.getMessage());
+    private static void demoOutput() {
+        System.out.println("\n=== 4. ВЫВОД И ДОСТУП В ПРЕДЕЛАХ ПАКЕТА (вместо friend) ===\n");
+
+        System.out.println("-- Gold: toString() вместо operator<<:");
+        System.out.println("  " + new Gold(250));
+
+        System.out.println("\n-- Monster: toString() делегирует MonsterReport, а тот читает поля без геттеров:");
+        Monster goblin = new Monster("Гоблин", 100, 12, new AggressiveTactic());
+        Warrior conan = new Warrior("Конан", 100);
+        Combat.attack(conan, goblin);
+        System.out.println("  " + goblin);
+
+        // Main лежит в том же пакете, поэтому тоже видит поля без модификатора.
+        // В C++ friend такого не позволил бы: другом назначена одна функция.
+        // Класс из другого пакета эту строку не скомпилировал бы
+        System.out.println("  прямой доступ к полю из Main: goblin.health = " + goblin.health
+                + "   (то есть доступ получил весь пакет)");
+
+        System.out.println("\n-- иерархия героев: toString() виртуальный, печатается настоящий тип:");
+        List<BaseHero> heroes = List.of(
+                new Warrior("Рагнар", 50),
+                new Mage("Мерлин", 40),
+                new Thief("Алиса", 20));
+
+        for (BaseHero hero : heroes) {
+            System.out.println("  " + hero);   // ссылка типа BaseHero
         }
 
-        System.out.println("\n-- неверные данные предмета:");
-        try {
-            new Item("Меч123", Item.Type.WEAPON, Item.Rarity.COMMON, 10);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Не удалось создать предмет: " + e.getMessage());
-        }
+        System.out.println("\n-- конец функции");
+    }
 
-        // try-with-resources: ресурс освобождается при любом исходе
-        System.out.println("\n-- try-with-resources (журнал закрывается автоматически):");
-        try (BattleLog log = new BattleLog()) {
-            log.write("попытка выдачи");
-            Combat.attack(conan, dummy);
-        } // close() вызовется и при успехе, и при исключении
+    private static void demoGenericMethod() {
+        System.out.println("\n=== 5. ОБОБЩЁННЫЙ МЕТОД applyPercent<T extends Number> ===\n");
+
+        double physical = GameMath.applyPercent(20, 15);      // T = Integer (int упакован)
+        double critical = GameMath.applyPercent(12.5, 20);    // T = Double
+        double bounty   = GameMath.applyPercent(1000L, 50);   // T = Long
+
+        System.out.println("applyPercent(20, 15)     = " + physical);
+        System.out.println("applyPercent(12.5, 20)   = " + critical);
+        System.out.println("applyPercent(1000L, 50)  = " + bounty);
+
+        // Недопустимые типы не проходят ограничение T extends Number и не компилируются:
+        // GameMath.applyPercent("20", 15);
+        // GameMath.applyPercent(new Gold(100), 15);
+
+        System.out.println("\n-- тот же метод внутри заклинания мага (бонус +20%):");
+        Mage merlin = new Mage("Мерлин", 40);
+        int damage = merlin.castSpell(SpellElement.FIRE);   // 40 -> 48
+        System.out.println("урон заклинания: " + damage);
+
+        System.out.println("\n-- конец функции");
+    }
+
+    private static void demoGenericClass() {
+        System.out.println("\n=== 6. ОБОБЩЁННЫЙ КЛАСС Squad<T extends Combatant> ===\n");
+
+        System.out.println("-- Squad<BaseHero>: отряд героев разных классов");
+        Squad<BaseHero> party = new Squad<>("Отряд героев");
+        party.add(new Warrior("Конан", 0));
+        party.add(new Mage("Мерлин", 0));
+
+        System.out.println("\n-- Squad<Warrior>: стража, только воины");
+        Squad<Warrior> guards = new Squad<>("Стража");
+        guards.add(new Warrior("Рагнар", 0));
+        guards.add(new Warrior("Борг", 0));
+
+        System.out.println("\n-- Squad<Monster>: стая монстров");
+        Squad<Monster> pack = new Squad<>("Стая гоблинов");
+        pack.add(new Monster("Гоблин-1", 100, 10, new AggressiveTactic()));
+        pack.add(new Monster("Гоблин-2", 100, 10, new CowardlyTactic(40)));
+
+        System.out.println("\n-- обобщённый метод takeAll<U>: герои принимают стражу (U = Warrior)");
+        party.takeAll(guards);
+        System.out.println(party.getName() + ": " + party.size() + " чел., в страже осталось: "
+                + guards.size());
+
+        System.out.println("\n-- обычные методы");
+        System.out.println(party.getName() + ": живых " + party.countAlive()
+                + ", суммарный урон за ход " + party.getTotalAttackDamage());
+        System.out.println(pack.getName() + ": живых " + pack.countAlive()
+                + ", суммарный урон за ход " + pack.getTotalAttackDamage());
+
+        System.out.println("\n-- attackAll: отряд героев атакует первого гоблина (через Combatant)");
+        party.attackAll(pack.get(0));   // pack.get(0) это Monster, а не Combatant
+
+        System.out.println("\n-- countIf: монстры со здоровьем ниже 50%");
+        int wounded = pack.countIf(monster -> monster.getHealthPercent() < 50);
+        System.out.println("ранено: " + wounded + ", отряд разгромлен: " + pack.isDefeated());
+
+        System.out.println("\n-- forEach: описания героев");
+        party.forEach(hero -> System.out.println("  " + hero));
+
+        // Типы, которые не проходят ограничение, не компилируются:
+        // Squad<Item> items = new Squad<>("Предметы");   // Item не реализует Combatant
+        // pack.takeAll(guards);                           // Warrior не наследник Monster
 
         System.out.println("\n-- конец функции");
     }

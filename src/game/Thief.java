@@ -18,7 +18,7 @@ public final class Thief extends BaseHero implements SpellCaster {
 
     @Override public String getClassName() { return "Вор"; }
     @Override public int getAttackDamage() { return BASE_DAMAGE; }
-    @Override public BaseHero clone() { return new Thief(getName(), getGold()); }
+    @Override public BaseHero clone() { return new Thief(getName(), getGold().amount()); }
 
     // У вора нет бонуса к заклинаниям: его сила в удаче
     @Override public int castSpell(SpellElement element) {

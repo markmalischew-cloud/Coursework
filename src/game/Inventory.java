@@ -19,7 +19,9 @@ public class Inventory {
         if (item == null) {
             throw new IllegalArgumentException("предмет не задан");
         }
-        if (items.contains(item)) {
+        // Проверка по ссылке (==), а не по equals: два одинаковых по значению предмета
+        // это два разных предмета, а повторно положить можно только тот же самый объект
+        if (items.stream().anyMatch(existing -> existing == item)) {
             throw new IllegalArgumentException("этот предмет уже лежит в инвентаре");
         }
         if (items.size() >= CAPACITY) {
@@ -42,7 +44,10 @@ public class Inventory {
         return items.get(index);
     }
 
-    // Поиск предмета, в названии которого встречается подстрока
+    // Перегрузка: три версии одного действия, версию выбирает компилятор по типу аргумента.
+    // Каждая возвращает слот первого подходящего предмета
+
+    // по названию: ищет подстроку
     public Optional<Integer> findItem(String part) {
         for (int i = 0; i < items.size(); ++i) {
             if (items.get(i).getName().contains(part)) {
@@ -52,10 +57,40 @@ public class Inventory {
         return Optional.empty();
     }
 
+    // по редкости
+    public Optional<Integer> findItem(Item.Rarity rarity) {
+        for (int i = 0; i < items.size(); ++i) {
+            if (items.get(i).getRarity() == rarity) {
+                return Optional.of(i);
+            }
+        }
+        return Optional.empty();
+    }
+
+    // по типу
+    public Optional<Integer> findItem(Item.Type type) {
+        for (int i = 0; i < items.size(); ++i) {
+            if (items.get(i).getType() == type) {
+                return Optional.of(i);
+            }
+        }
+        return Optional.empty();
+    }
+
+    // Суммарная цена всех предметов
+    public Gold getTotalValue() {
+        Gold total = Gold.ZERO;
+        for (Item item : items) {
+            total = total.plus(item.getPrice());
+        }
+        return total;
+    }
+
     public void printItems() {
         System.out.println("--- Инвентарь (" + items.size() + "/" + CAPACITY + ") ---");
         for (int i = 0; i < items.size(); ++i) {
-            System.out.println(" Слот " + i + ": " + items.get(i).getName());
+            System.out.println(" Слот " + i + ": " + items.get(i).getName()
+                    + ", цена " + items.get(i).getPrice());
         }
     }
 

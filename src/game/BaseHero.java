@@ -4,7 +4,7 @@ import java.util.Optional;
 
 // Абстрактный класс героя. Реализует контракт Combatant:
 // getAttackDamage() остаётся абстрактным и приходит из интерфейса.
-// Реализует Comparable<BaseHero> — упорядочивание героев по имени.
+// Реализует Comparable<BaseHero> - упорядочивание героев по имени.
 public abstract class BaseHero implements Combatant, Comparable<BaseHero> {
 
     private static int lastId = 0;
@@ -14,7 +14,7 @@ public abstract class BaseHero implements Combatant, Comparable<BaseHero> {
     private int health;
     private int mana;
     private int luck;
-    private int gold;
+    private Gold gold;
     private boolean inCombat;
     private Item equipped;       // герой пользуется, но не владеет
     private Room room;           // комната общая
@@ -38,7 +38,7 @@ public abstract class BaseHero implements Combatant, Comparable<BaseHero> {
         this.health = health;
         this.mana = mana;
         this.luck = luck;
-        this.gold = gold;
+        this.gold = new Gold(gold);
 
         System.out.println("[Герой] Создан: " + name + " (№" + id + ")");
     }
@@ -56,12 +56,23 @@ public abstract class BaseHero implements Combatant, Comparable<BaseHero> {
         sb.append(" | ХП: ").append(health);
         sb.append(" | Мана: ").append(mana);
         sb.append(" | Удача: ").append(luck);
-        sb.append(" | Золото: ").append(gold);
+        sb.append(" | Золото: ").append(gold.amount());
         sb.append(" | Предметов: ").append(inventory.size());
         sb.append(" | Комната: ").append(room == null ? "нет" : room.getName());
         return sb.toString();
     }
 
+    // Вывод героя: println(hero) вызывает toString(). Метод виртуальный, поэтому через
+    // ссылку на BaseHero печатается описание настоящего типа (то же, что operator<< в C++)
+    @Override
+    public String toString() {
+        return describe();
+    }
+
+    // РАННЕЕ СВЯЗЫВАНИЕ в Java: static-метод НЕ виртуален,
+    // версия выбирается при компиляции по типу класса/ссылки.
+    // Наследник может объявить свой static-метод с тем же именем -
+    // это "скрытие" (method hiding), а не переопределение.
     public static String getKind() {
         return "герой";
     }
@@ -86,7 +97,7 @@ public abstract class BaseHero implements Combatant, Comparable<BaseHero> {
                 + " урона. Осталось здоровья: " + health);
     }
 
-    // ----- ресурсы: проверки до изменения — строгая гарантия -----
+    // ----- ресурсы: проверки до изменения - строгая гарантия -----
 
     public void useMana(int amount) {
         if (amount <= 0) {
@@ -100,25 +111,25 @@ public abstract class BaseHero implements Combatant, Comparable<BaseHero> {
                 + " маны. Осталось маны: " + mana);
     }
 
-    public void spendGold(int amount) {
-        if (amount <= 0) {
+    public void spendGold(Gold amount) {
+        if (amount.compareTo(Gold.ZERO) <= 0) {
             throw new IllegalArgumentException("сумма трат должна быть больше нуля");
         }
-        if (gold < amount) {
-            throw new NotEnoughGoldException(amount, gold);
+        if (gold.compareTo(amount) < 0) {
+            throw new NotEnoughGoldException(amount.amount(), gold.amount());
         }
-        gold -= amount;
+        gold = gold.minus(amount); // вместо gold -= amount
         System.out.println("[Герой] " + name + " потратил " + amount
-                + " золота. Осталось золота: " + gold);
+                + " | осталось: " + gold);
     }
 
-    public void earnGold(int amount) {
-        if (amount <= 0) {
+    public void earnGold(Gold amount) {
+        if (amount.compareTo(Gold.ZERO) <= 0) {
             throw new IllegalArgumentException("доход должен быть больше нуля");
         }
-        gold += amount;
+        gold = gold.plus(amount); // вместо gold += amount
         System.out.println("[Герой] " + name + " получил " + amount
-                + " золота. Всего золота: " + gold);
+                + " | всего: " + gold);
     }
 
     // ----- инвентарь -----
@@ -195,7 +206,10 @@ public abstract class BaseHero implements Combatant, Comparable<BaseHero> {
 
     public boolean isNamed(String other) { return name.equals(other); }
 
-    public Optional<Integer> findItem(String part) { return inventory.findItem(part); }
+    // Перегрузка: поиск по названию, редкости или типу предмета
+    public Optional<Integer> findItem(String part)         { return inventory.findItem(part); }
+    public Optional<Integer> findItem(Item.Rarity rarity)  { return inventory.findItem(rarity); }
+    public Optional<Integer> findItem(Item.Type type)      { return inventory.findItem(type); }
 
     // ----- общая часть заклинания -----
 
@@ -203,7 +217,7 @@ public abstract class BaseHero implements Combatant, Comparable<BaseHero> {
     protected int performSpell(SpellElement element, int bonusPercent) {
         SpellInfo spell = SpellInfo.of(element);
         useMana(spell.manaCost()); // сначала мана: при нехватке исключение до любых изменений
-        int damage = spell.damage() * (100 + bonusPercent) / 100;
+        int damage = (int) GameMath.applyPercent(spell.damage(), bonusPercent);
         System.out.println("[Герой] " + name + " колдует " + spell.name()
                 + ": урон " + damage);
         return damage;
@@ -211,12 +225,13 @@ public abstract class BaseHero implements Combatant, Comparable<BaseHero> {
 
     // ----- геттеры -----
 
-    public int getId()            { return id; }
-    public int getHealth()        { return health; }
-    public int getMana()          { return mana; }
-    public int getLuck()          { return luck; }
-    public int getGold()          { return gold; }
-    public int getInventorySize() { return inventory.size(); }
+    public int  getId()            { return id; }
+    public int  getHealth()        { return health; }
+    public int  getMana()          { return mana; }
+    public int  getLuck()          { return luck; }
+    public Gold getGold()          { return gold; }
+    public Gold getInventoryValue() { return inventory.getTotalValue(); }
+    public int  getInventorySize() { return inventory.size(); }
     public static int getCreatedCount() { return lastId; }
 
     // ----- Comparable<BaseHero>: упорядочивание по имени -----
