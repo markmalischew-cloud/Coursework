@@ -3,6 +3,7 @@
 //
 #pragma once
 
+#include "gold.hpp"
 #include "item.hpp"
 
 #include <cstddef>
@@ -29,7 +30,14 @@ public:
     void PrintItems() const;
 
     // Поиск предмета, в названии которого встречается подстрока
-    [[nodiscard]] std::optional<std::size_t> FindItem(std::string_view part) const;
+    // Перегрузка: три версии одного действия, версию выбирает компилятор по типу аргумента.
+    // Каждая возвращает слот первого подходящего предмета
+    [[nodiscard]] std::optional<std::size_t> FindItem(std::string_view part) const;   // по названию
+    [[nodiscard]] std::optional<std::size_t> FindItem(ItemRarity rarity) const;       // по редкости
+    [[nodiscard]] std::optional<std::size_t> FindItem(ItemType type) const;           // по типу
+
+    // Суммарная цена всех предметов
+    [[nodiscard]] Gold GetTotalValue() const;
 
     // Бросает std::out_of_range, если в слоте нет предмета
     [[nodiscard]] std::shared_ptr<Item> GetItem(std::size_t index) const;

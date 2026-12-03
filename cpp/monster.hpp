@@ -6,6 +6,7 @@
 #include "i_combatant.hpp"
 #include "i_monster_tactic.hpp"
 
+#include <iosfwd>
 #include <memory>
 #include <string>
 #include <string_view>
@@ -39,6 +40,9 @@ public:
     [[nodiscard]] std::string_view GetTacticName() const;
     [[nodiscard]] int GetHealth() const { return m_health; }
     [[nodiscard]] int GetHealthPercent() const { return m_health * 100 / m_maxHealth; }
+
+    // Вывод в поток. Функции нужны закрытые поля монстра, поэтому класс объявляет её другом
+    friend std::ostream& operator<<(std::ostream& out, const Monster& monster);
 
 private:
     std::string                     m_name;

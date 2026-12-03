@@ -12,7 +12,7 @@
 namespace game
 {
 
-Item::Item(std::string_view name, ItemType type, ItemRarity rarity, int price)
+Item::Item(std::string_view name, ItemType type, ItemRarity rarity, Gold price)
     : m_name{ name }
     , m_type{ type }
     , m_rarity{ rarity }
@@ -42,7 +42,7 @@ Item::Item(std::string_view name, ItemType type, ItemRarity rarity, int price)
         throw std::invalid_argument{ "редкость предмета должна быть от 1 до 5" };
     }
 
-    if (m_price < 0)
+    if (m_price < Gold{})
     {
         throw std::invalid_argument{ "цена предмета не может быть отрицательной" };
     }

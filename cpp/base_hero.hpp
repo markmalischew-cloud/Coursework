@@ -3,12 +3,14 @@
 //
 #pragma once
 
+#include "gold.hpp"
 #include "i_combatant.hpp"
 #include "inventory.hpp"
 #include "room.hpp"
 #include "spell.hpp"
 
 #include <cstddef>
+#include <iosfwd>
 #include <memory>
 #include <optional>
 #include <string>
@@ -41,8 +43,8 @@ public:
     // Следующие методы бросают исключение, если правило нарушено,
     // и при этом не меняют героя
     void UseMana(int amount);
-    void SpendGold(int amount);
-    void EarnGold(int amount);
+    void SpendGold(Gold amount);
+    void EarnGold(Gold amount);
 
     void PickUpItem(const std::shared_ptr<Item>& item);
     std::shared_ptr<Item> DropItem(std::size_t index);
@@ -63,13 +65,18 @@ public:
     [[nodiscard]] std::string GetFullTitle() const;
     [[nodiscard]] std::string GetShortName() const;
     [[nodiscard]] bool IsNamed(std::string_view name) const;
+
+    // Перегрузка: поиск по названию, редкости или типу предмета
     [[nodiscard]] std::optional<std::size_t> FindItem(std::string_view part) const;
+    [[nodiscard]] std::optional<std::size_t> FindItem(ItemRarity rarity) const;
+    [[nodiscard]] std::optional<std::size_t> FindItem(ItemType type) const;
 
     [[nodiscard]] int GetId() const { return m_id; }
     [[nodiscard]] int GetHealth() const { return m_health; }
     [[nodiscard]] int GetMana() const { return m_mana; }
     [[nodiscard]] int GetLuck() const { return m_luck; }
-    [[nodiscard]] int GetGold() const { return m_gold; }
+    [[nodiscard]] Gold GetGold() const { return m_gold; }
+    [[nodiscard]] Gold GetInventoryValue() const { return m_inventory.GetTotalValue(); }
     [[nodiscard]] std::size_t GetInventorySize() const { return m_inventory.GetSize(); }
 
     // Сколько героев создано за всё время (одно значение на весь класс)
@@ -103,7 +110,7 @@ private:
     int         m_health{ 100 };
     int         m_mana{ 50 };
     int         m_luck{ 5 };
-    int         m_gold{ 0 };
+    Gold        m_gold{};
     bool        m_inCombat{ false };
 
     // Герой пользуется экипировкой, но не владеет ею
@@ -115,5 +122,10 @@ private:
     // Инвентарь свой у каждого героя (композиция, глубокая копия)
     Inventory m_inventory;
 };
+
+// Вывод героя в поток. Через ссылку на BaseHero печатается описание настоящего типа:
+// оператор не может быть виртуальным, поэтому работу делает виртуальный Describe().
+// Describe() открытый, поэтому friend здесь не нужен
+std::ostream& operator<<(std::ostream& out, const BaseHero& hero);
 
 } // namespace game
