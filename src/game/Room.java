@@ -1,6 +1,7 @@
 package game;
 
 public class Room {
+
     private String name;
 
     public Room(String name) {
@@ -13,17 +14,10 @@ public class Room {
         System.out.println("[Комната] Переименована в \"" + name + "\"");
     }
 
-    // Комната получает героя целиком и читает его данные
+    // Комната получает героя по ссылке: ей нужно только прочитать его данные
     public void welcome(BaseHero hero) {
         System.out.println("[Комната] \"" + name + "\": входит " + hero.getFullTitle());
     }
 
-    public String getName() {
-        return name;
-    }
-
-    @Override
-    public String toString() {
-        return "Комната " + name;
-    }
+    public String getName() { return name; }
 }
