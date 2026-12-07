@@ -2,11 +2,14 @@ package game;
 
 public class Monster implements Combatant {
 
-    private final String name;
-    private int health;
-    private final int maxHealth;
-    private final int attackDamage;
-    private MonsterTactic tactic; // объект поведения, можно заменить во время работы
+    // Поля без модификатора доступа: видны всем классам пакета game.
+    // Это ближайший аналог friend из C++ (см. MonsterReport), но с важным отличием:
+    // friend открывает доступ одной функции, а здесь доступ получает любой класс пакета
+    final String name;
+    int health;
+    final int maxHealth;
+    final int attackDamage;
+    MonsterTactic tactic; // объект поведения, можно заменить во время работы
 
     public Monster(String name, int health, int attackDamage, MonsterTactic tactic) {
         if (name == null || name.isEmpty()) {
@@ -59,4 +62,10 @@ public class Monster implements Combatant {
     public String getTacticName() { return tactic.getName(); }
     public int getHealth()        { return health; }
     public int getHealthPercent() { return health * 100 / maxHealth; }
+
+    // Вывод монстра: описание собирает MonsterReport, который читает поля напрямую
+    @Override
+    public String toString() {
+        return MonsterReport.describe(this);
+    }
 }

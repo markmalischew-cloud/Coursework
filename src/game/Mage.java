@@ -18,7 +18,7 @@ public class Mage extends BaseHero implements SpellCaster {
 
     @Override public String getClassName() { return "Маг"; }
     @Override public int getAttackDamage() { return BASE_DAMAGE; }
-    @Override public BaseHero clone() { return new Mage(getName(), getGold()); }
+    @Override public BaseHero clone() { return new Mage(getName(), getGold().amount()); }
 
     // Полностью заменяет описание базового класса
     @Override

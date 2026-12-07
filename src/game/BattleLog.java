@@ -1,7 +1,7 @@
 package game;
 
 // Ресурс, который должен освобождаться при любом исходе.
-// В C++ то же делает деструктор (RAII), в Java — try-with-resources.
+// В C++ то же делает деструктор (RAII), в Java - try-with-resources.
 public class BattleLog implements AutoCloseable {
 
     private final StringBuilder buffer = new StringBuilder();

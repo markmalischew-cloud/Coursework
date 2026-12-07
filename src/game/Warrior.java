@@ -24,7 +24,7 @@ public class Warrior extends BaseHero implements SpellCaster {
         return BASE_DAMAGE * (100 + WEAPON_BONUS_PERCENT) / 100;
     }
 
-    @Override public BaseHero clone() { return new Warrior(getName(), getGold()); }
+    @Override public BaseHero clone() { return new Warrior(getName(), getGold().amount()); }
 
     // Дополняет описание базового класса
     @Override

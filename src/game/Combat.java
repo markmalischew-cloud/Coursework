@@ -16,7 +16,7 @@ public final class Combat {
     }
 
     // Проверка типа во время выполнения через instanceof.
-    // Java 16+: pattern matching — не нужно вручную кастовать.
+    // Java 16+: pattern matching - не нужно вручную кастовать.
     // Проверка уместна на границе: "умеет ли объект это вообще".
     public static void castSpellAt(Combatant who, Combatant target, SpellElement element) {
         if (who instanceof SpellCaster caster) {
