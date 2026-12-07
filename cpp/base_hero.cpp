@@ -5,8 +5,10 @@
 #include "base_hero.hpp"
 
 #include "game_error.hpp"
+#include "numeric.hpp"
 
 #include <iostream>
+#include <ostream>
 #include <stdexcept>
 #include <utility>
 
@@ -32,7 +34,7 @@ BaseHero::BaseHero(std::string_view name, int health, int mana, int luck, int go
         throw std::invalid_argument{ "здоровье героя должно быть больше нуля" };
     }
 
-    if (m_mana < 0 || m_luck < 0 || m_gold < 0)
+    if (m_mana < 0 || m_luck < 0 || m_gold < Gold{})
     {
         throw std::invalid_argument{ "мана, удача и золото не могут быть отрицательными" };
     }
@@ -138,7 +140,7 @@ std::string BaseHero::Describe() const
     result += " | ХП: " + std::to_string(m_health);
     result += " | Мана: " + std::to_string(m_mana);
     result += " | Удача: " + std::to_string(m_luck);
-    result += " | Золото: " + std::to_string(m_gold);
+    result += " | Золото: " + std::to_string(m_gold.GetAmount());
     result += " | Предметов: " + std::to_string(m_inventory.GetSize());
     result += " | Комната: ";
     if (m_room)
@@ -187,33 +189,33 @@ void BaseHero::UseMana(int amount)
               << " маны. Осталось маны: " << m_mana << "\n";
 }
 
-void BaseHero::SpendGold(int amount)
+void BaseHero::SpendGold(Gold amount)
 {
-    if (amount <= 0)
+    if (amount <= Gold{})
     {
         throw std::invalid_argument{ "сумма трат должна быть больше нуля" };
     }
 
     if (m_gold < amount)
     {
-        throw NotEnoughGoldError{ amount, m_gold };
+        throw NotEnoughGoldError{ amount.GetAmount(), m_gold.GetAmount() };
     }
 
     m_gold -= amount;
     std::cout << "[Герой] " << m_name << " потратил " << amount
-              << " золота. Осталось золота: " << m_gold << "\n";
+              << " | осталось: " << m_gold << "\n";
 }
 
-void BaseHero::EarnGold(int amount)
+void BaseHero::EarnGold(Gold amount)
 {
-    if (amount <= 0)
+    if (amount <= Gold{})
     {
         throw std::invalid_argument{ "доход должен быть больше нуля" };
     }
 
     m_gold += amount;
     std::cout << "[Герой] " << m_name << " получил " << amount
-              << " золота. Всего золота: " << m_gold << "\n";
+              << " | всего: " << m_gold << "\n";
 }
 
 void BaseHero::PickUpItem(const std::shared_ptr<Item>& item)
@@ -323,6 +325,16 @@ std::optional<std::size_t> BaseHero::FindItem(std::string_view part) const
     return m_inventory.FindItem(part);
 }
 
+std::optional<std::size_t> BaseHero::FindItem(ItemRarity rarity) const
+{
+    return m_inventory.FindItem(rarity);
+}
+
+std::optional<std::size_t> BaseHero::FindItem(ItemType type) const
+{
+    return m_inventory.FindItem(type);
+}
+
 int BaseHero::PerformSpell(SpellElement element, int bonusPercent)
 {
     const SpellInfo spell = GetSpellInfo(element);
@@ -330,10 +342,15 @@ int BaseHero::PerformSpell(SpellElement element, int bonusPercent)
     // Сначала мана: если её не хватает, исключение вылетит до любых изменений
     UseMana(spell.manaCost);
 
-    const int damage = spell.damage * (100 + bonusPercent) / 100;
+    const int damage = ApplyPercent(spell.damage, bonusPercent);
     std::cout << "[Герой] " << m_name << " колдует " << spell.name
               << ": урон " << damage << "\n";
     return damage;
+}
+
+std::ostream& operator<<(std::ostream& out, const BaseHero& hero)
+{
+    return out << hero.Describe();   // позднее связывание внутри
 }
 
 } // namespace game

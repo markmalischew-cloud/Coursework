@@ -5,6 +5,7 @@
 #include "monster.hpp"
 
 #include <iostream>
+#include <ostream>
 #include <stdexcept>
 #include <utility>
 
@@ -84,6 +85,16 @@ MonsterAction Monster::ChooseAction() const
 std::string_view Monster::GetTacticName() const
 {
     return m_tactic->GetName();
+}
+
+std::ostream& operator<<(std::ostream& out, const Monster& monster)
+{
+    // Друг: читает закрытые поля напрямую, без геттеров
+    return out << "Монстр " << monster.m_name
+               << " | ХП: " << monster.m_health << "/" << monster.m_maxHealth
+               << " (" << monster.GetHealthPercent() << "%)"
+               << " | Урон: " << monster.m_attackDamage
+               << " | Тактика: " << monster.m_tactic->GetName();
 }
 
 } // namespace game

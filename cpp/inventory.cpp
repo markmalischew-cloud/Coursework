@@ -140,6 +140,40 @@ std::optional<std::size_t> Inventory::FindItem(std::string_view part) const
     return std::nullopt;
 }
 
+std::optional<std::size_t> Inventory::FindItem(ItemRarity rarity) const
+{
+    for (std::size_t i = 0; i < m_size; ++i)
+    {
+        if (m_items[i]->GetRarity() == rarity)
+        {
+            return i;
+        }
+    }
+    return std::nullopt;
+}
+
+std::optional<std::size_t> Inventory::FindItem(ItemType type) const
+{
+    for (std::size_t i = 0; i < m_size; ++i)
+    {
+        if (m_items[i]->GetType() == type)
+        {
+            return i;
+        }
+    }
+    return std::nullopt;
+}
+
+Gold Inventory::GetTotalValue() const
+{
+    Gold total{};
+    for (std::size_t i = 0; i < m_size; ++i)
+    {
+        total += m_items[i]->GetPrice();
+    }
+    return total;
+}
+
 void Inventory::PrintItems() const
 {
     std::cout << "--- Инвентарь (" << m_size << "/" << CAPACITY << ") ---\n";
@@ -147,6 +181,7 @@ void Inventory::PrintItems() const
     for (std::size_t i = 0; i < m_size; ++i)
     {
         std::cout << " Слот " << i << ": " << m_items[i]->GetName()
+                  << ", цена " << m_items[i]->GetPrice()
                   << " (владельцев: " << m_items[i].use_count() << ")\n";
     }
 }
