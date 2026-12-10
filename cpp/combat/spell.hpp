@@ -36,4 +36,24 @@ struct SpellInfo
     throw std::invalid_argument{ "неизвестная стихия" };
 }
 
+// Статус-эффект, который заклинание может наложить: урон каждый ход и срок действия
+struct SpellEffectInfo
+{
+    std::string_view name;
+    int              damagePerTurn;
+    int              turns;
+};
+
+[[nodiscard]] constexpr SpellEffectInfo GetSpellEffectInfo(SpellElement element)
+{
+    switch (element)
+    {
+        case SpellElement::eFire:  return { "горение", 5, 3 };
+        case SpellElement::eWater: return { "промокание", 2, 2 };
+        case SpellElement::eEarth: return { "оцепенение", 3, 2 };
+        case SpellElement::eAir:   return { "удушье", 1, 3 };
+    }
+    throw std::invalid_argument{ "неизвестная стихия" };
+}
+
 } // namespace game

@@ -6,6 +6,8 @@
 #include "gold.hpp"
 #include "i_combatant.hpp"
 #include "inventory.hpp"
+#include "levels.hpp"
+#include "status_effect.hpp"
 #include "room.hpp"
 #include "spell.hpp"
 
@@ -43,6 +45,25 @@ public:
     // Следующие методы бросают исключение, если правило нарушено,
     // и при этом не меняют героя
     void UseMana(int amount);
+
+    // Лабораторная 7: восстановление, потери и опыт
+    void Heal(int amount);                       // не выше максимума
+    void RestoreMana(int amount);                // не выше максимума
+    void DrainMana(int amount);                  // не ниже нуля
+    Gold ConfiscateGold(Gold amount);            // забирает не больше, чем есть; возвращает забранное
+    std::shared_ptr<Item> LoseCheapestItem();    // теряется самый дешёвый предмет (или ничего)
+    void GainExperience(int experience);
+    [[nodiscard]] int GetLevel() const { return LevelForExperience(m_experience); }
+    [[nodiscard]] int GetExperience() const { return m_experience; }
+    [[nodiscard]] int GetMaxHealth() const { return m_maxHealth; }
+    [[nodiscard]] int GetMaxMana() const { return m_maxMana; }
+
+    void ApplyEffect(const StatusEffect& effect) { m_effects.Apply(effect); }
+    void TickEffects() { m_effects.Tick(*this); }
+    bool RemoveEffect(SpellElement element) { return m_effects.Remove(element); }
+    [[nodiscard]] const StatusEffects& GetEffects() const { return m_effects; }
+    [[nodiscard]] Inventory&       GetInventory() { return m_inventory; }
+    [[nodiscard]] const Inventory& GetInventory() const { return m_inventory; }
     void SpendGold(Gold amount);
     void EarnGold(Gold amount);
 
@@ -121,6 +142,11 @@ private:
 
     // Инвентарь свой у каждого героя (композиция, глубокая копия)
     Inventory m_inventory;
+
+    int           m_maxHealth{ 100 };
+    int           m_maxMana{ 50 };
+    int           m_experience{ 0 };
+    StatusEffects m_effects{};
 };
 
 // Вывод героя в поток. Через ссылку на BaseHero печатается описание настоящего типа:
