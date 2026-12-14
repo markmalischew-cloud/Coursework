@@ -9,7 +9,8 @@ public class Monster implements Combatant {
     int health;
     final int maxHealth;
     final int attackDamage;
-    MonsterTactic tactic; // объект поведения, можно заменить во время работы
+    MonsterTactic tactic;
+    private final StatusEffects effects = new StatusEffects(); // объект поведения, можно заменить во время работы
 
     public Monster(String name, int health, int attackDamage, MonsterTactic tactic) {
         if (name == null || name.isEmpty()) {
@@ -64,6 +65,13 @@ public class Monster implements Combatant {
     public int getHealthPercent() { return health * 100 / maxHealth; }
 
     // Вывод монстра: описание собирает MonsterReport, который читает поля напрямую
+    public int getMaxHealth() { return maxHealth; }
+
+    public void applyEffect(StatusEffect effect)      { effects.apply(effect); }
+    public void tickEffects()                         { effects.tick(this); }
+    public boolean removeEffect(SpellElement element) { return effects.remove(element); }
+    public StatusEffects getEffects()                 { return effects; }
+
     @Override
     public String toString() {
         return MonsterReport.describe(this);

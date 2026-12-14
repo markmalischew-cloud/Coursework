@@ -20,6 +20,11 @@ public abstract class BaseHero implements Combatant, Comparable<BaseHero> {
     private Room room;           // комната общая
     private final Inventory inventory = new Inventory(); // инвентарь свой
 
+    private final int maxHealth;
+    private final int maxMana;
+    private int experience;
+    private final StatusEffects effects = new StatusEffects();
+
     // Создать объект может только наследник
     protected BaseHero(String name, int health, int mana, int luck, int gold) {
         // Раньше неверные значения молча заменялись, теперь это исключение
@@ -36,6 +41,8 @@ public abstract class BaseHero implements Combatant, Comparable<BaseHero> {
         this.id = ++lastId; // номер выдаётся только когда герой точно создан
         this.name = name;
         this.health = health;
+        this.maxHealth = health;
+        this.maxMana = mana;
         this.mana = mana;
         this.luck = luck;
         this.gold = new Gold(gold);
@@ -214,6 +221,77 @@ public abstract class BaseHero implements Combatant, Comparable<BaseHero> {
     // ----- общая часть заклинания -----
 
     // Тратит ману (может бросить исключение) и возвращает урон с учётом бонуса класса
+    // ---- Лабораторная 7: восстановление, потери, опыт и эффекты ----
+
+    /** Лечение не выше максимума. */
+    public void heal(int amount) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("лечение не может быть отрицательным");
+        }
+        health = Math.min(health + amount, maxHealth);
+        System.out.println("[Герой] " + name + " лечится. Здоровье: " + health + "/" + maxHealth);
+    }
+
+    public void restoreMana(int amount) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("восстановление маны не может быть отрицательным");
+        }
+        mana = Math.min(mana + amount, maxMana);
+        System.out.println("[Герой] " + name + " восстанавливает ману. Мана: " + mana + "/" + maxMana);
+    }
+
+    /** Потеря маны не ниже нуля. */
+    public void drainMana(int amount) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("потеря маны не может быть отрицательной");
+        }
+        mana = Math.max(mana - amount, 0);
+        System.out.println("[Герой] " + name + " теряет ману. Мана: " + mana);
+    }
+
+    /** Забирает не больше, чем есть у героя; возвращает забранное. */
+    public Gold confiscateGold(Gold amount) {
+        Gold taken = amount.compareTo(gold) < 0 ? amount : gold;
+        gold = gold.minus(taken);
+        System.out.println("[Герой] " + name + " теряет золото: " + taken + " | осталось: " + gold);
+        return taken;
+    }
+
+    /** Теряется самый дешёвый предмет; если инвентарь пуст, ничего. */
+    public Optional<Item> loseCheapestItem() {
+        Optional<Item> cheapest = inventory.getCheapest();
+        if (cheapest.isEmpty()) {
+            System.out.println("[Герой] " + name + ": терять нечего, инвентарь пуст");
+            return cheapest;
+        }
+        inventory.discard(cheapest.get());
+        System.out.println("[Герой] " + name + " теряет предмет: " + cheapest.get().getName());
+        return cheapest;
+    }
+
+    public void gainExperience(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("опыт должен быть больше нуля");
+        }
+        int before = getLevel();
+        experience += amount;
+        System.out.println("[Герой] " + name + " получает опыт: +" + amount + " (всего " + experience + ")");
+        if (getLevel() > before) {
+            System.out.println("[Герой] " + name + " поднимается до уровня " + getLevel() + "!");
+        }
+    }
+
+    public int getLevel()      { return Levels.levelForExperience(experience); }
+    public int getExperience() { return experience; }
+    public int getMaxHealth()  { return maxHealth; }
+    public int getMaxMana()    { return maxMana; }
+
+    public void applyEffect(StatusEffect effect)    { effects.apply(effect); }
+    public void tickEffects()                       { effects.tick(this); }
+    public boolean removeEffect(SpellElement element) { return effects.remove(element); }
+    public StatusEffects getEffects()               { return effects; }
+    public Inventory getInventory()                 { return inventory; }
+
     protected int performSpell(SpellElement element, int bonusPercent) {
         SpellInfo spell = SpellInfo.of(element);
         useMana(spell.manaCost()); // сначала мана: при нехватке исключение до любых изменений
