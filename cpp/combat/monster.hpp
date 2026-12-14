@@ -5,6 +5,7 @@
 
 #include "i_combatant.hpp"
 #include "i_monster_tactic.hpp"
+#include "status_effect.hpp"
 
 #include <iosfwd>
 #include <memory>
@@ -39,6 +40,13 @@ public:
 
     [[nodiscard]] std::string_view GetTacticName() const;
     [[nodiscard]] int GetHealth() const { return m_health; }
+    [[nodiscard]] int GetMaxHealth() const { return m_maxHealth; }
+
+    void ApplyEffect(const StatusEffect& effect) { m_effects.Apply(effect); }
+    void TickEffects() { m_effects.Tick(*this); }
+    bool RemoveEffect(SpellElement element) { return m_effects.Remove(element); }
+    [[nodiscard]] const StatusEffects& GetEffects() const { return m_effects; }
+
     [[nodiscard]] int GetHealthPercent() const { return m_health * 100 / m_maxHealth; }
 
     // Вывод в поток. Функции нужны закрытые поля монстра, поэтому класс объявляет её другом
@@ -50,6 +58,7 @@ private:
     int                             m_maxHealth;
     int                             m_attackDamage;
     std::unique_ptr<IMonsterTactic> m_tactic;
+    StatusEffects                   m_effects{};
 };
 
 } // namespace game

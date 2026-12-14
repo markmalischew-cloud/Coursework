@@ -6,9 +6,14 @@
 #include "combat.hpp"
 #include "i_combatant.hpp"
 
+#include <algorithm>
 #include <concepts>
 #include <cstddef>
 #include <memory>
+#include <numeric>
+#include <ranges>
+#include <span>
+#include <iterator>
 #include <stdexcept>
 #include <string>
 #include <string_view>
@@ -63,37 +68,70 @@ public:
     // Метод интерфейса ICombatant вызывается у типа T без каких-либо проверок типа
     [[nodiscard]] std::size_t CountAlive() const
     {
-        std::size_t count = 0;
-        for (const auto& member : m_members)
-        {
-            if (member->IsAlive())
-            {
-                ++count;
-            }
-        }
-        return count;
+        return static_cast<std::size_t>(std::ranges::count_if(m_members, IsAliveMember));
     }
 
     [[nodiscard]] bool IsDefeated() const
     {
-        return CountAlive() == 0;
+        return !std::ranges::any_of(m_members, IsAliveMember);
     }
 
-    // Суммарный урон живых участников за один ход
+    // Суммарный урон живых: представление берёт только живых, затем преобразует в урон
     [[nodiscard]] int GetTotalAttackDamage() const
     {
-        int total = 0;
-        for (const auto& member : m_members)
-        {
-            if (member->IsAlive())
-            {
-                total += member->GetAttackDamage();
-            }
-        }
-        return total;
+        auto damages = m_members
+                     | std::views::filter(IsAliveMember)
+                     | std::views::transform([](const std::unique_ptr<T>& member) {
+                           return member->GetAttackDamage();
+                       });
+        return std::accumulate(damages.begin(), damages.end(), 0);
     }
 
-    // Индекс возвращает T&, а не ICombatant&: доступны все методы типа T
+    // Самый сильный из живых; nullptr, если живых нет
+    [[nodiscard]] const T* Strongest() const
+    {
+        auto alive = m_members | std::views::filter(IsAliveMember);
+        const auto it = std::ranges::max_element(alive, [](const auto& left, const auto& right) {
+            return left->GetAttackDamage() < right->GetAttackDamage();
+        });
+        return it == alive.end() ? nullptr : it->get();
+    }
+
+    // Имена живых участников
+    [[nodiscard]] std::vector<std::string> GetAliveNames() const
+    {
+        auto names = m_members
+                   | std::views::filter(IsAliveMember)
+                   | std::views::transform([](const std::unique_ptr<T>& member) {
+                         return std::string{ member->GetName() };
+                     });
+        std::vector<std::string> result;
+        std::ranges::copy(names, std::back_inserter(result));
+        return result;
+    }
+
+    // От сильных к слабым. После сортировки порядок участников изменился
+    void SortByDamage()
+    {
+        std::ranges::sort(m_members, [](const auto& left, const auto& right) {
+            return left->GetAttackDamage() > right->GetAttackDamage();
+        });
+    }
+
+    // Убирает погибших, возвращает их число. Ссылки на участников после этого недействительны
+    std::size_t RemoveDead()
+    {
+        return std::erase_if(m_members, [](const std::unique_ptr<T>& member) {
+            return !member->IsAlive();
+        });
+    }
+
+    // Окно на участников: смотреть можно, владеть и менять состав нельзя
+    [[nodiscard]] std::span<const std::unique_ptr<T>> GetMembers() const
+    {
+        return m_members;
+    }
+
     T& operator[](std::size_t index)
     {
         return *m_members.at(index); // at проверяет границы
@@ -107,6 +145,7 @@ public:
     // Каждый живой участник атакует цель; Attack() работает через ICombatant
     void AttackAll(ICombatant& target)
     {
+        // Ручной цикл оправдан: после каждой атаки цель могла погибнуть, нужен досрочный выход
         for (auto& member : m_members)
         {
             if (!target.IsAlive())
@@ -134,6 +173,7 @@ public:
     requires std::derived_from<U, T>
     void TakeAll(Squad<U>& other)
     {
+        // Ручной цикл оправдан: каждый unique_ptr<U> перемещается в unique_ptr<T> с преобразованием
         for (auto& member : other.ReleaseAll())
         {
             m_members.push_back(std::move(member)); // unique_ptr<U> -> unique_ptr<T>
@@ -144,25 +184,21 @@ public:
     template <std::invocable<T&> Func>
     void ForEach(Func&& func)
     {
-        for (auto& member : m_members)
-        {
-            func(*member);
-        }
+        std::ranges::for_each(m_members, [&func](std::unique_ptr<T>& member) { func(*member); });
     }
 
-    // Сколько участников подходит под условие
     template <std::predicate<const T&> Pred>
     [[nodiscard]] std::size_t CountIf(Pred pred) const
     {
-        std::size_t count = 0;
-        for (const auto& member : m_members)
-        {
-            if (pred(*member))
-            {
-                ++count;
-            }
-        }
-        return count;
+        return static_cast<std::size_t>(std::ranges::count_if(m_members, [&pred](const std::unique_ptr<T>& member) {
+            return pred(*member);
+        }));
+    }
+
+private:
+    static bool IsAliveMember(const std::unique_ptr<T>& member)
+    {
+        return member->IsAlive();
     }
 };
 

@@ -5,7 +5,10 @@
 
 #include "i_monster_tactic.hpp"
 
+#include <functional>
 #include <stdexcept>
+#include <string>
+#include <string_view>
 
 namespace game
 {
@@ -68,6 +71,29 @@ public:
 
 private:
     int m_thresholdPercent;
+};
+
+// Та же роль, что у классов выше, но поведение хранится в поле std::function:
+// новое правило это новая лямбда, а не новый класс
+class LambdaTactic final : public IMonsterTactic
+{
+public:
+    LambdaTactic(std::string name, std::function<MonsterAction(int)> rule)
+        : m_name{ std::move(name) }
+        , m_rule{ std::move(rule) }
+    {
+        if (!m_rule)
+        {
+            throw std::invalid_argument{ "правило тактики не задано" };
+        }
+    }
+
+    [[nodiscard]] MonsterAction Decide(int healthPercent) const override { return m_rule(healthPercent); }
+    [[nodiscard]] std::string_view GetName() const override { return m_name; }
+
+private:
+    std::string                         m_name;
+    std::function<MonsterAction(int)>   m_rule;
 };
 
 } // namespace game

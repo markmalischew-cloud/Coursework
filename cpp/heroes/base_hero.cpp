@@ -7,6 +7,7 @@
 #include "game_error.hpp"
 #include "numeric.hpp"
 
+#include <algorithm>
 #include <iostream>
 #include <ostream>
 #include <stdexcept>
@@ -21,6 +22,8 @@ BaseHero::BaseHero(std::string_view name, int health, int mana, int luck, int go
     , m_mana{ mana }
     , m_luck{ luck }
     , m_gold{ gold }
+    , m_maxHealth{ health }
+    , m_maxMana{ mana }
 {
     // Раньше неверные значения молча заменялись, теперь это исключение.
     // Если оно вылетит, Inventory уже создан и будет уничтожен автоматически
@@ -58,6 +61,10 @@ BaseHero::BaseHero(const BaseHero& other)
     , m_equipped{ other.m_equipped }
     , m_room{ other.m_room }
     , m_inventory{ other.m_inventory }
+    , m_maxHealth{ other.m_maxHealth }
+    , m_maxMana{ other.m_maxMana }
+    , m_experience{ other.m_experience }
+    , m_effects{ other.m_effects }
 {
     std::cout << "[Герой] Копия: " << m_name << " (№" << m_id
               << ", оригинал №" << other.m_id << ")\n";
@@ -76,6 +83,10 @@ BaseHero::BaseHero(BaseHero&& other) noexcept
     , m_equipped{ std::move(other.m_equipped) }
     , m_room{ std::move(other.m_room) }
     , m_inventory{ std::move(other.m_inventory) }
+    , m_maxHealth{ other.m_maxHealth }
+    , m_maxMana{ other.m_maxMana }
+    , m_experience{ other.m_experience }
+    , m_effects{ std::move(other.m_effects) }
 {
     std::cout << "[Герой] Перемещён: " << m_name << " (№" << m_id << ")\n";
 }
@@ -97,6 +108,10 @@ BaseHero& BaseHero::operator=(const BaseHero& other)
     m_equipped  = other.m_equipped;
     m_room      = other.m_room;
     m_inventory = other.m_inventory;
+    m_maxHealth = other.m_maxHealth;
+    m_maxMana   = other.m_maxMana;
+    m_experience = other.m_experience;
+    m_effects   = other.m_effects;
 
     std::cout << "[Герой] Присвоено: №" << m_id << " теперь " << m_name << "\n";
     return *this;
@@ -187,6 +202,73 @@ void BaseHero::UseMana(int amount)
     m_mana -= amount;
     std::cout << "[Герой] " << m_name << " потратил " << amount
               << " маны. Осталось маны: " << m_mana << "\n";
+}
+
+void BaseHero::Heal(int amount)
+{
+    if (amount < 0)
+    {
+        throw std::invalid_argument{ "лечение не может быть отрицательным" };
+    }
+    m_health = std::min(m_health + amount, m_maxHealth);
+    std::cout << "[Герой] " << m_name << " лечится. Здоровье: " << m_health << "/" << m_maxHealth << "\n";
+}
+
+void BaseHero::RestoreMana(int amount)
+{
+    if (amount < 0)
+    {
+        throw std::invalid_argument{ "восстановление маны не может быть отрицательным" };
+    }
+    m_mana = std::min(m_mana + amount, m_maxMana);
+    std::cout << "[Герой] " << m_name << " восстанавливает ману. Мана: " << m_mana << "/" << m_maxMana << "\n";
+}
+
+void BaseHero::DrainMana(int amount)
+{
+    if (amount < 0)
+    {
+        throw std::invalid_argument{ "потеря маны не может быть отрицательной" };
+    }
+    m_mana = std::max(m_mana - amount, 0);
+    std::cout << "[Герой] " << m_name << " теряет ману. Мана: " << m_mana << "\n";
+}
+
+Gold BaseHero::ConfiscateGold(Gold amount)
+{
+    const Gold taken = std::min(amount, m_gold);
+    m_gold -= taken;
+    std::cout << "[Герой] " << m_name << " теряет золото: " << taken << " | осталось: " << m_gold << "\n";
+    return taken;
+}
+
+std::shared_ptr<Item> BaseHero::LoseCheapestItem()
+{
+    const std::shared_ptr<Item> item = m_inventory.GetCheapest();
+    if (!item)
+    {
+        std::cout << "[Герой] " << m_name << ": терять нечего, инвентарь пуст\n";
+        return nullptr;
+    }
+    m_inventory.Discard(item);
+    std::cout << "[Герой] " << m_name << " теряет предмет: " << item->GetName() << "\n";
+    return item;
+}
+
+void BaseHero::GainExperience(int experience)
+{
+    if (experience <= 0)
+    {
+        throw std::invalid_argument{ "опыт должен быть больше нуля" };
+    }
+    const int before = GetLevel();
+    m_experience += experience;
+    std::cout << "[Герой] " << m_name << " получает опыт: +" << experience
+              << " (всего " << m_experience << ")\n";
+    if (GetLevel() > before)
+    {
+        std::cout << "[Герой] " << m_name << " поднимается до уровня " << GetLevel() << "!\n";
+    }
 }
 
 void BaseHero::SpendGold(Gold amount)
