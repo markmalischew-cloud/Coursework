@@ -1,0 +1,767 @@
+<mxfile host="Electron" pages="3">
+  <diagram name="1. Подземелье" id="NlrBvr5OLiIpJ_BaEmRK">
+    <mxGraphModel dx="1767" dy="829" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Game" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="Game" vertex="1">
+          <mxGeometry height="122" width="250" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x1" parent="Game" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="- state : GameState" vertex="1">
+          <mxGeometry height="24" width="250" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x2" parent="Game" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="250" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="x3" parent="Game" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ start(heroClass : HeroClass) : void&#xa;+ openNextDoor() : void&#xa;+ goToBoss() : void&#xa;+ isOver() : bool {query}" vertex="1">
+          <mxGeometry height="72" width="250" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Dungeon" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="Dungeon" vertex="1">
+          <mxGeometry height="90" width="270" x="420" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x4" parent="Dungeon" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="- currentIndex : int" vertex="1">
+          <mxGeometry height="24" width="270" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x5" parent="Dungeon" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="270" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="x6" parent="Dungeon" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ nextRoom(level : int) : Room&#xa;+ bossRoom() : Room" vertex="1">
+          <mxGeometry height="40" width="270" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Room" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="Room" vertex="1">
+          <mxGeometry height="90" width="230" x="820" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x7" parent="Room" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="- name : string&#xa;- visited : bool" vertex="1">
+          <mxGeometry height="40" width="230" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x8" parent="Room" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="x9" parent="Room" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ enter(h : Hero) : void" vertex="1">
+          <mxGeometry height="24" width="230" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="Hero" parent="1" style="swimlane;fontStyle=3;startSize=40;collapsible=0;html=0;whiteSpace=wrap;" value="Hero&#xa;{abstract}" vertex="1">
+          <mxGeometry height="72" width="250" x="40" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="x10" parent="Hero" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="8" width="250" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x11" parent="Hero" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="250" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="x12" parent="Hero" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="см. диаграмму 2" vertex="1">
+          <mxGeometry height="24" width="250" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="RoomEvent" parent="1" style="swimlane;fontStyle=3;startSize=40;collapsible=0;html=0;whiteSpace=wrap;" value="RoomEvent&#xa;{abstract}" vertex="1">
+          <mxGeometry height="72" width="230" x="820" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="x13" parent="RoomEvent" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x14" parent="RoomEvent" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="x15" parent="RoomEvent" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ resolve(h : Hero) : void" vertex="1">
+          <mxGeometry height="24" width="230" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="Battle" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="Battle" vertex="1">
+          <mxGeometry height="138" width="240" x="40" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="x16" parent="Battle" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="- round : int" vertex="1">
+          <mxGeometry height="24" width="240" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x17" parent="Battle" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="x18" parent="Battle" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ resolve(h : Hero) : void&#xa;+ playerTurn(a : ActionType) : void&#xa;+ monsterTurn() : void&#xa;- firstMover(h : Hero) : Combatant&#xa;- reward(h : Hero) : void" vertex="1">
+          <mxGeometry height="88" width="240" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Chest" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="Chest" vertex="1">
+          <mxGeometry height="90" width="210" x="360" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="x19" parent="Chest" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="- opened : bool" vertex="1">
+          <mxGeometry height="24" width="210" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x20" parent="Chest" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="210" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="x21" parent="Chest" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ resolve(h : Hero) : void&#xa;- rollLoot(luck : int) : Item" vertex="1">
+          <mxGeometry height="40" width="210" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Trap" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="Trap" vertex="1">
+          <mxGeometry height="90" width="210" x="610" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="x22" parent="Trap" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="- difficulty : int" vertex="1">
+          <mxGeometry height="24" width="210" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x23" parent="Trap" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="210" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="x24" parent="Trap" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ resolve(h : Hero) : void&#xa;- isAvoided(luck : int) : bool" vertex="1">
+          <mxGeometry height="40" width="210" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Merchant" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="Merchant" vertex="1">
+          <mxGeometry height="122" width="240" x="860" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="x25" parent="Merchant" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="- cash : Gold&#xa;- markupPercent : int" vertex="1">
+          <mxGeometry height="40" width="240" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x26" parent="Merchant" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="x27" parent="Merchant" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ resolve(h : Hero) : void&#xa;+ sell(h : Hero, slot : int) : void&#xa;+ buy(h : Hero, slot : int) : void" vertex="1">
+          <mxGeometry height="56" width="240" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="RestPlace" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="RestPlace" vertex="1">
+          <mxGeometry height="74" width="200" x="1140" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="x28" parent="RestPlace" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="- healPercent : int" vertex="1">
+          <mxGeometry height="24" width="200" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x29" parent="RestPlace" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="200" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="x30" parent="RestPlace" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ resolve(h : Hero) : void" vertex="1">
+          <mxGeometry height="24" width="200" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Monster" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="Monster" vertex="1">
+          <mxGeometry height="58" width="240" x="40" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="x31" parent="Monster" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x32" parent="Monster" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="x33" parent="Monster" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="см. диаграмму 2" vertex="1">
+          <mxGeometry height="24" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="Item" parent="1" style="swimlane;fontStyle=3;startSize=40;collapsible=0;html=0;whiteSpace=wrap;" value="Item&#xa;{abstract}" vertex="1">
+          <mxGeometry height="72" width="240" x="860" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="x34" parent="Item" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x35" parent="Item" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="x36" parent="Item" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="см. диаграмму 3" vertex="1">
+          <mxGeometry height="24" width="240" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="shape=note;size=12;align=left;spacingLeft=6;fontSize=11;html=0;" value="{при level = 10 следующей комнатой&#xa;может быть только комната босса}&#xa;{к боссу можно идти при level &gt;= 8}" vertex="1">
+          <mxGeometry height="56" width="330" x="360" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="shape=note;size=12;align=left;spacingLeft=6;fontSize=11;html=0;" value="{если уровень монстра &gt; уровня героя,&#xa;первым ходит монстр}&#xa;{|monster.level - hero.level| &lt;= 3}" vertex="1">
+          <mxGeometry height="56" width="330" x="360" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="Game" style="startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=1.0000;exitY=0.3279;exitPerimeter=0;entryX=0.0000;entryY=0.4444;entryPerimeter=0;html=0;rounded=0;" target="Dungeon">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x37" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="1" vertex="1">
+          <mxGeometry height="16" width="11" x="309.5" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="x38" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="1" vertex="1">
+          <mxGeometry height="16" width="11" x="402.5" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="Game" style="startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=0.5000;exitY=1.0000;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryPerimeter=0;html=0;rounded=0;" target="Hero">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x39" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="1" vertex="1">
+          <mxGeometry height="16" width="11" x="172.5" y="177" as="geometry" />
+        </mxCell>
+        <mxCell id="x40" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="0..1 hero" vertex="1">
+          <mxGeometry height="16" width="67" x="171.5" y="257" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="Dungeon" style="startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=1.0000;exitY=0.4444;exitPerimeter=0;entryX=0.0000;entryY=0.4444;entryPerimeter=0;html=0;rounded=0;" target="Room">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x41" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="1" vertex="1">
+          <mxGeometry height="16" width="11" x="709.5" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="x42" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="1..* rooms" vertex="1">
+          <mxGeometry height="16" width="74" x="743" y="87" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="Room" style="startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=0.5000;exitY=1.0000;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryPerimeter=0;html=0;rounded=0;" target="RoomEvent">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x43" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="1" vertex="1">
+          <mxGeometry height="16" width="11" x="944.5" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="x44" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="1 event" vertex="1">
+          <mxGeometry height="16" width="53" x="935.5" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="Battle" style="endArrow=block;endFill=0;endSize=12;exitX=0.5000;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="RoomEvent">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="420" />
+              <mxPoint x="935" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="Chest" style="endArrow=block;endFill=0;endSize=12;exitX=0.5000;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="RoomEvent">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="465" y="420" />
+              <mxPoint x="935" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="Trap" style="endArrow=block;endFill=0;endSize=12;exitX=0.5000;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="RoomEvent">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="715" y="420" />
+              <mxPoint x="935" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="Merchant" style="endArrow=block;endFill=0;endSize=12;exitX=0.5000;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="RoomEvent">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="980" y="420" />
+              <mxPoint x="935" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="RestPlace" style="endArrow=block;endFill=0;endSize=12;exitX=0.5000;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="RoomEvent">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1240" y="420" />
+              <mxPoint x="935" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="Chest" style="startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=0.5000;exitY=1.0000;exitPerimeter=0;entryX=1.0000;entryY=0.9420;entryPerimeter=0;html=0;rounded=0;" target="Battle">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="465" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x45" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="0..1" vertex="1">
+          <mxGeometry height="16" width="32" x="468" y="574" as="geometry" />
+        </mxCell>
+        <mxCell id="x46" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="0..1 mimic" vertex="1">
+          <mxGeometry height="16" width="74" x="283" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="Battle" style="startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=0.5000;exitY=1.0000;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryPerimeter=0;html=0;rounded=0;" target="Monster">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x47" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="1" vertex="1">
+          <mxGeometry height="16" width="11" x="169.5" y="632" as="geometry" />
+        </mxCell>
+        <mxCell id="x48" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="1 enemy" vertex="1">
+          <mxGeometry height="16" width="53" x="158.5" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="Merchant" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;exitX=0.5000;exitY=1.0000;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryPerimeter=0;html=0;rounded=0;" target="Item">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x49" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="0..1" vertex="1">
+          <mxGeometry height="16" width="32" x="984" y="616" as="geometry" />
+        </mxCell>
+        <mxCell id="x50" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="0..* stock" vertex="1">
+          <mxGeometry height="16" width="74" x="981" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="c1" style="endArrow=none;dashed=1;exitX=0.4848;exitY=0.0000;exitPerimeter=0;entryX=0.3704;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="Dungeon">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="c2" style="endArrow=none;dashed=1;exitX=0.0000;exitY=0.3571;exitPerimeter=0;entryX=1.0000;entryY=0.7246;entryPerimeter=0;html=0;rounded=0;" target="Battle">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="740" />
+              <mxPoint x="320" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="Chest" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;exitX=0.8571;exitY=1.0000;exitPerimeter=0;entryX=0.1667;entryY=0.0000;entryPerimeter=0;html=0;rounded=0;" target="Item">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="540" y="660" />
+              <mxPoint x="900" y="660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x51" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="0..1" vertex="1">
+          <mxGeometry height="16" width="32" x="542" y="576" as="geometry" />
+        </mxCell>
+        <mxCell id="x52" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="0..* loot" vertex="1">
+          <mxGeometry height="16" width="67" x="831.5" y="640" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="2. Персонажи и бой" id="Hj4XhZOuZ97XQK48hgK6">
+    <mxGraphModel grid="1" page="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Combatant" parent="1" style="swimlane;fontStyle=3;startSize=40;collapsible=0;html=0;whiteSpace=wrap;" value="Combatant&#xa;{abstract}" vertex="1">
+          <mxGeometry height="216" width="320" x="420" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x1" parent="Combatant" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="# name : string&#xa;# level : int&#xa;# health : int&#xa;# maxHealth : int" vertex="1">
+          <mxGeometry height="72" width="320" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x2" parent="Combatant" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="320" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="x3" parent="Combatant" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ attack(target : Combatant) : void&#xa;+ takeDamage(damage : int) : void&#xa;+ applyEffect(e : StatusEffect) : void&#xa;+ tickEffects() : void&#xa;+ isAlive() : bool {query}&#xa;+ attackDamage() : int {query, abstract}" vertex="1">
+          <mxGeometry height="104" width="320" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="StatusEffect" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="StatusEffect" vertex="1">
+          <mxGeometry height="122" width="270" x="900" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="x4" parent="StatusEffect" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="- element : SpellElement&#xa;- damagePerTurn : int&#xa;- turnsLeft : int" vertex="1">
+          <mxGeometry height="56" width="270" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x5" parent="StatusEffect" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="270" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="x6" parent="StatusEffect" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ tick(target : Combatant) : void&#xa;+ refresh(turns : int) : void" vertex="1">
+          <mxGeometry height="40" width="270" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="Hero" parent="1" style="swimlane;fontStyle=3;startSize=40;collapsible=0;html=0;whiteSpace=wrap;" value="Hero&#xa;{abstract}" vertex="1">
+          <mxGeometry height="248" width="310" x="200" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="x7" parent="Hero" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="# mana : int&#xa;# maxMana : int&#xa;# luck : int&#xa;- gold : Gold" vertex="1">
+          <mxGeometry height="72" width="310" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x8" parent="Hero" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="310" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="x9" parent="Hero" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ castSpell(s : Spell, t : Combatant) : void&#xa;+ equip(slot : int) : void&#xa;+ usePotion(slot : int) : void&#xa;+ tryTalk(m : Monster) : bool&#xa;+ tryFlee(m : Monster) : bool&#xa;+ gainExperience(xp : int) : void&#xa;# spellBonus() : int {query}&#xa;+ attackDamage() : int {query}" vertex="1">
+          <mxGeometry height="136" width="310" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="Monster" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="Monster" vertex="1">
+          <mxGeometry height="90" width="270" x="720" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="x10" parent="Monster" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="- isBoss : bool" vertex="1">
+          <mxGeometry height="24" width="270" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x11" parent="Monster" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="270" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="x12" parent="Monster" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ chooseAction() : MonsterAction&#xa;+ attackDamage() : int {query}" vertex="1">
+          <mxGeometry height="40" width="270" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Warrior" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="Warrior" vertex="1">
+          <mxGeometry height="58" width="220" x="40" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="x13" parent="Warrior" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="8" width="220" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x14" parent="Warrior" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="220" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="x15" parent="Warrior" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ attackDamage() : int {query}" vertex="1">
+          <mxGeometry height="24" width="220" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="Mage" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="Mage" vertex="1">
+          <mxGeometry height="74" width="220" x="290" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="x16" parent="Mage" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="8" width="220" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x17" parent="Mage" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="220" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="x18" parent="Mage" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ attackDamage() : int {query}&#xa;# spellBonus() : int {query}" vertex="1">
+          <mxGeometry height="40" width="220" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="Thief" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="Thief" vertex="1">
+          <mxGeometry height="58" width="220" x="540" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="x19" parent="Thief" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="8" width="220" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x20" parent="Thief" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="220" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="x21" parent="Thief" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ attackDamage() : int {query}" vertex="1">
+          <mxGeometry height="24" width="220" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="MonsterTactic" parent="1" style="swimlane;fontStyle=1;startSize=40;collapsible=0;html=0;whiteSpace=wrap;" value="«interface»&#xa;MonsterTactic" vertex="1">
+          <mxGeometry height="72" width="300" x="1080" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="x22" parent="MonsterTactic" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="8" width="300" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x23" parent="MonsterTactic" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="300" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="x24" parent="MonsterTactic" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ decide(healthPercent : int) : MonsterAction" vertex="1">
+          <mxGeometry height="24" width="300" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="AggressiveTactic" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="AggressiveTactic" vertex="1">
+          <mxGeometry height="58" width="200" x="800" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="x25" parent="AggressiveTactic" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="8" width="200" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x26" parent="AggressiveTactic" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="x27" parent="AggressiveTactic" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ decide(...) : MonsterAction" vertex="1">
+          <mxGeometry height="24" width="200" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="CowardlyTactic" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="CowardlyTactic" vertex="1">
+          <mxGeometry height="74" width="200" x="1030" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="x28" parent="CowardlyTactic" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="- threshold : int" vertex="1">
+          <mxGeometry height="24" width="200" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x29" parent="CowardlyTactic" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="200" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="x30" parent="CowardlyTactic" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ decide(...) : MonsterAction" vertex="1">
+          <mxGeometry height="24" width="200" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="BeggingTactic" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="BeggingTactic" vertex="1">
+          <mxGeometry height="74" width="200" x="1260" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="x31" parent="BeggingTactic" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="- threshold : int" vertex="1">
+          <mxGeometry height="24" width="200" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x32" parent="BeggingTactic" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="200" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="x33" parent="BeggingTactic" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ decide(...) : MonsterAction" vertex="1">
+          <mxGeometry height="24" width="200" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Spell" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="Spell" vertex="1">
+          <mxGeometry height="122" width="240" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="x34" parent="Spell" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="- element : SpellElement&#xa;- damage : int&#xa;- manaCost : int&#xa;- effectChance : int" vertex="1">
+          <mxGeometry height="72" width="240" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x35" parent="Spell" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="x36" parent="Spell" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ cast(t : Combatant, bonus : int) : void" vertex="1">
+          <mxGeometry height="24" width="240" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="shape=note;size=12;align=left;spacingLeft=6;fontSize=11;html=0;" value="{mana &gt;=&#xa;spell.manaCost}" vertex="1">
+          <mxGeometry height="56" width="130" x="160" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="shape=note;size=12;align=left;spacingLeft=6;fontSize=11;html=0;" value="{0 &lt;= health&#xa;&lt;= maxHealth}&#xa;{1 &lt;= level &lt;= 10}" vertex="1">
+          <mxGeometry height="56" width="180" x="210" y="-40" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="shape=note;size=12;align=left;spacingLeft=6;fontSize=11;html=0;" value="{эффекты одной стихии не складываются}" vertex="1">
+          <mxGeometry height="40" width="300" x="900" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="Hero" style="endArrow=block;endFill=0;endSize=12;exitX=0.5000;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="Combatant">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="355" y="280" />
+              <mxPoint x="580" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="Monster" style="endArrow=block;endFill=0;endSize=12;exitX=0.5000;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="Combatant">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="855" y="280" />
+              <mxPoint x="580" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="Warrior" style="endArrow=block;endFill=0;endSize=12;exitX=0.5000;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="Hero">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="640" />
+              <mxPoint x="355" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="Mage" style="endArrow=block;endFill=0;endSize=12;exitX=0.5000;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="Hero">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="640" />
+              <mxPoint x="355" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="Thief" style="endArrow=block;endFill=0;endSize=12;exitX=0.5000;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="Hero">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="640" />
+              <mxPoint x="355" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="Combatant" style="startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=1.0000;exitY=0.3241;exitPerimeter=0;entryX=0.0000;entryY=0.4098;entryPerimeter=0;html=0;rounded=0;" target="StatusEffect">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x37" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="1" vertex="1">
+          <mxGeometry height="16" width="11" x="762.5" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="x38" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="0..4 effects" vertex="1">
+          <mxGeometry height="16" width="88" x="811" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="Hero" style="endArrow=open;exitX=0.0000;exitY=0.1613;exitPerimeter=0;entryX=0.2500;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="Spell">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="100" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x39" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="0..*" vertex="1">
+          <mxGeometry height="16" width="32" x="164" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="x40" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="4 spells" vertex="1">
+          <mxGeometry height="16" width="60" x="102" y="188" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="Monster" style="startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=1.0000;exitY=0.5556;exitPerimeter=0;entryX=0.0000;entryY=0.4167;entryPerimeter=0;html=0;rounded=0;" target="MonsterTactic">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x41" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="1" vertex="1">
+          <mxGeometry height="16" width="11" x="1006.5" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="x42" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="1 tactic" vertex="1">
+          <mxGeometry height="16" width="60" x="1022" y="378" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="AggressiveTactic" style="endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.5000;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="MonsterTactic">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="530" />
+              <mxPoint x="1230" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="CowardlyTactic" style="endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.5000;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="MonsterTactic">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1130" y="530" />
+              <mxPoint x="1230" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="BeggingTactic" style="endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.5000;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="MonsterTactic">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1360" y="530" />
+              <mxPoint x="1230" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="c1" style="endArrow=none;dashed=1;exitX=0.8462;exitY=0.0000;exitPerimeter=0;entryX=0.4583;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="Spell">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="c2" style="endArrow=none;dashed=1;exitX=1.0000;exitY=0.5000;exitPerimeter=0;entryX=0.0000;entryY=0.2222;entryPerimeter=0;html=0;rounded=0;" target="Combatant">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="c3" style="endArrow=none;dashed=1;exitX=0.4500;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="StatusEffect">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="3. Инвентарь и предметы" id="NHQNf5iIAKRO5m5UFlJw">
+    <mxGraphModel dx="1788" dy="839" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Hero" parent="1" style="swimlane;fontStyle=3;startSize=40;collapsible=0;html=0;whiteSpace=wrap;" value="Hero&#xa;{abstract}" vertex="1">
+          <mxGeometry height="72" width="230" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="x1" parent="Hero" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x2" parent="Hero" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="x3" parent="Hero" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="см. диаграмму 2" vertex="1">
+          <mxGeometry height="24" width="230" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="Inventory" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="Inventory" vertex="1">
+          <mxGeometry height="122" width="300" x="420" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x4" parent="Inventory" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="- capacity : int = 20 {readOnly}" vertex="1">
+          <mxGeometry height="24" width="300" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x5" parent="Inventory" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="300" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="x6" parent="Inventory" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ add(item : Item) : void&#xa;+ remove(slot : int) : Item&#xa;+ find(type : ItemType) : int {query}&#xa;+ totalValue() : Gold {query}" vertex="1">
+          <mxGeometry height="72" width="300" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Item" parent="1" style="swimlane;fontStyle=3;startSize=40;collapsible=0;html=0;whiteSpace=wrap;" value="Item&#xa;{abstract}" vertex="1">
+          <mxGeometry height="120" width="280" x="860" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x7" parent="Item" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="# name : string&#xa;# rarity : ItemRarity&#xa;# price : Gold" vertex="1">
+          <mxGeometry height="56" width="280" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x8" parent="Item" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="280" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="x9" parent="Item" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ use(h : Hero) : void {abstract}" vertex="1">
+          <mxGeometry height="24" width="280" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="Weapon" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="Weapon" vertex="1">
+          <mxGeometry height="138" width="240" x="640" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="x10" parent="Weapon" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="# baseDamage : int&#xa;# attackSpeed : int&#xa;# critChance : int&#xa;# forClass : HeroClass" vertex="1">
+          <mxGeometry height="72" width="240" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x11" parent="Weapon" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="x12" parent="Weapon" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ use(h : Hero) : void&#xa;+ damage() : int {query}" vertex="1">
+          <mxGeometry height="40" width="240" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="Armor" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="Armor" vertex="1">
+          <mxGeometry height="90" width="200" x="920" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="x13" parent="Armor" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="- defense : int" vertex="1">
+          <mxGeometry height="24" width="200" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x14" parent="Armor" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="200" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="x15" parent="Armor" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ use(h : Hero) : void&#xa;+ reduce(dmg : int) : int" vertex="1">
+          <mxGeometry height="40" width="200" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Potion" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="Potion" vertex="1">
+          <mxGeometry height="90" width="220" x="1160" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="x16" parent="Potion" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="- kind : PotionKind&#xa;- amount : int" vertex="1">
+          <mxGeometry height="40" width="220" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x17" parent="Potion" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="220" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="x18" parent="Potion" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ use(h : Hero) : void" vertex="1">
+          <mxGeometry height="24" width="220" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="MagicStaff" parent="1" style="swimlane;fontStyle=1;startSize=26;collapsible=0;html=0;whiteSpace=wrap;" value="MagicStaff" vertex="1">
+          <mxGeometry height="106" width="240" x="640" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="x19" parent="MagicStaff" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="- manaDiscount : int&#xa;- effectBonus : int" vertex="1">
+          <mxGeometry height="40" width="240" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="x20" parent="MagicStaff" style="line;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="x21" parent="MagicStaff" style="text;html=0;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" value="+ use(h : Hero) : void&#xa;+ modify(s : Spell) : Spell" vertex="1">
+          <mxGeometry height="40" width="240" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="shape=note;size=12;align=left;spacingLeft=6;fontSize=11;html=0;" value="{нельзя менять оружие и броню в бою}&#xa;{экипированный предмет лежит&#xa;в инвентаре этого же героя}" vertex="1">
+          <mxGeometry height="56" width="310" x="150" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="shape=note;size=12;align=left;spacingLeft=6;fontSize=11;html=0;" value="{предмет находится только&#xa;в одном месте: инвентарь,&#xa;сундук или торговец}" vertex="1">
+          <mxGeometry height="56" width="210" x="1180" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="Hero" style="startArrow=diamondThin;startFill=1;startSize=16;endArrow=none;exitX=1.0000;exitY=0.4167;exitPerimeter=0;entryX=0.0000;entryY=0.4098;entryPerimeter=0;html=0;rounded=0;" target="Inventory">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x22" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="1" vertex="1">
+          <mxGeometry height="16" width="11" x="284.5" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="x23" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="1 inventory" vertex="1">
+          <mxGeometry height="16" width="81" x="339.5" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="Inventory" style="startArrow=diamondThin;startFill=0;startSize=16;endArrow=none;exitX=1.0000;exitY=0.4098;exitPerimeter=0;entryX=0.0000;entryY=0.4167;entryPerimeter=0;html=0;rounded=0;" target="Item">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x24" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="0..1" vertex="1">
+          <mxGeometry height="16" width="32" x="724" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="x25" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="0..20 items" vertex="1">
+          <mxGeometry height="16" width="81" x="774.5" y="97" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="Weapon" style="endArrow=block;endFill=0;endSize=12;exitX=0.5000;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="Item">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="270" />
+              <mxPoint x="1000" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="Armor" style="endArrow=block;endFill=0;endSize=12;exitX=0.5000;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="Item">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1020" y="270" />
+              <mxPoint x="1000" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="Potion" style="endArrow=block;endFill=0;endSize=12;exitX=0.5000;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="Item">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1270" y="270" />
+              <mxPoint x="1000" y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="MagicStaff" style="endArrow=block;endFill=0;endSize=12;exitX=0.5000;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="Weapon">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="Hero" style="endArrow=open;exitX=0.2609;exitY=1.0000;exitPerimeter=0;entryX=0.0000;entryY=0.3623;entryPerimeter=0;html=0;rounded=0;" target="Weapon">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="100" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x26" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="0..1" vertex="1">
+          <mxGeometry height="16" width="32" x="106" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="x27" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="0..1 weapon" vertex="1">
+          <mxGeometry height="16" width="81" x="554.5" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="Hero" style="endArrow=open;exitX=0.0870;exitY=1.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="Armor">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="60" y="700" />
+              <mxPoint x="1020" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x28" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="0..1" vertex="1">
+          <mxGeometry height="16" width="32" x="24" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="x29" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontSize=11;" value="0..1 armor" vertex="1">
+          <mxGeometry height="16" width="74" x="1028" y="428" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="c1" style="endArrow=none;dashed=1;exitX=0.1613;exitY=0.0000;exitPerimeter=0;entryX=0.6957;entryY=1.0000;entryPerimeter=0;html=0;rounded=0;" target="Hero">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="c2" style="endArrow=none;dashed=1;exitX=0.0000;exitY=0.5357;exitPerimeter=0;entryX=1.0000;entryY=0.4167;entryPerimeter=0;html=0;rounded=0;" target="Item">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
