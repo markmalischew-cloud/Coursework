@@ -24,4 +24,4 @@
 `items` предметы и инвентарь, `hero`, `monster` (бестиарий и тактики), `battle` бой,
 `rooms` события комнат и торговец, `game` подземелье и партия, `ui` консоль.
 Числа баланса: `monster.cpp` (`MakeMonster`), `items.cpp`, `combatant.hpp` (`SPELLS`).
-# Dungeon-Master-Android-Edition
+
