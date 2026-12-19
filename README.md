@@ -3,10 +3,20 @@
 Пошаговое текстовое подземелье: 3 этажа по 8 залов, 3 босса, около 30 минут прохождения.
 
 ## Запуск
-* Windows: `bin\DungeonMaster.exe` (удобнее в Windows Terminal).
-* Linux (x86-64): `chmod +x bin/DungeonMaster && ./bin/DungeonMaster`
-* Ключ `--fast` отключает эффект печатающегося текста.
 
+## C++20 (`cpp/`)
+- Windows: `cpp\bin\DungeonMaster.exe` (удобнее в Windows Terminal).
+- Linux (x86-64): `chmod +x cpp/bin/DungeonMaster && ./cpp/bin/DungeonMaster`
+- Ключ `--fast` отключает эффект печатающегося текста.
+
+## Java 17 (`java/`)
+- Windows: двойной клик по `java\run.bat` или запуск из командной строки в папке `java/`.
+- Linux / macOS:
+  ```sh
+  cd java
+  chmod +x run.sh
+  ./run.sh
+  
 ## Сборка (C++20, g++ 11+)
 `make linux`, `make windows` (нужен MinGW-w64), `make sim` (прогон баланса ботом).
 Без make: `g++ -std=c++20 -O2 src/*.cpp -o DungeonMaster`
