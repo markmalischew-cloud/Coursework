@@ -4,18 +4,19 @@
 
 ## Запуск
 
-### C++20 (`cpp/`)
+## C++20 (`cpp/`)
 - Windows: `cpp\bin\DungeonMaster.exe` (удобнее в Windows Terminal).
 - Linux (x86-64): `chmod +x cpp/bin/DungeonMaster && ./cpp/bin/DungeonMaster`
 - Ключ `--fast` отключает эффект печатающегося текста.
 
-### Java 17 (`java/`)
+## Java 17 (`java/`)
 - Windows: двойной клик по `java\run.bat` или запуск из командной строки в папке `java/`.
 - Linux / macOS:
   ```sh
   cd java
   chmod +x run.sh
   ./run.sh
+  
 ## Сборка (C++20, g++ 11+)
 `make linux`, `make windows` (нужен MinGW-w64), `make sim` (прогон баланса ботом).
 Без make: `g++ -std=c++20 -O2 src/*.cpp -o DungeonMaster`
